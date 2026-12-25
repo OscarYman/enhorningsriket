@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /enhorning/{kod} {
+      allow get: if kod.matches('^[A-Z0-9]{10}$');
+      allow create, update: if kod.matches('^[A-Z0-9]{10}$')
+        && request.resource.data.keys().hasOnly(['data'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 20000;
+    }
+  }
+}
